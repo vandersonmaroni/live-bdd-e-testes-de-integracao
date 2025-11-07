@@ -1,0 +1,19 @@
+# Node.js dependencies
+node_modules/
+
+# Database
+db.sqlite
+
+# npm package-lock.json
+package-lock.json
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Optional: Cucumber/Puppeteer specific ignores if any
+.cucumber/
+.nyc_output/
+.tmp/

@@ -1,0 +1,29 @@
+Crie uma aplicação fullstack para demonstrar um cenário de login BDD. A aplicação deve ser um sistema de autenticação de usuário com as seguintes especificações:
+
+**Backend:**
+- **Tecnologia:** Node.js com Express.
+- **Banco de Dados:** SQLite, utilizando a biblioteca `sqlite3`. Crie uma tabela `users` com colunas `username` e `password_hash`. Insira um usuário de teste pré-definido para o cenário (`username: 'testuser', password: 'password123'`). Use uma biblioteca como `bcrypt` para armazenar a senha de forma segura.
+- **Funcionalidade:** Um único endpoint `POST /api/login` que recebe `username` e `password`. O endpoint deve:
+  1. Validar se `username` e `password` foram fornecidos.
+  2. Buscar o usuário no banco de dados.
+  3. Comparar a senha fornecida com a senha `hash` armazenada.
+  4. Retornar um JSON de sucesso (`200 OK`) ou de erro (`401 Unauthorized`).
+- **Estrutura de Código:** Separe a lógica de rotas e de banco de dados em arquivos distintos.
+
+**Frontend:**
+- **Tecnologia:** HTML, CSS e JavaScript puro (sem frameworks).
+- **Funcionalidade:** Uma única página HTML com um formulário de login. O formulário deve:
+  1. Fazer uma requisição `fetch` assíncrona para o endpoint `POST /api/login` do backend.
+  2. Exibir uma mensagem de sucesso ou erro, baseada na resposta da API.
+  3. Redirecionar para uma página de "dashboard" (`/dashboard.html`) em caso de sucesso.
+
+**Testes de Integração (BDD):**
+- **Metodologia:** Behavior-Driven Development (BDD) com Cucumber.
+- **Cenário:** Crie um arquivo `.feature` (Gherkin) para testar o login de um usuário com credenciais válidas. O cenário deve seguir a estrutura:
+  ```gherkin
+  Cenário: Login com credenciais válidas
+    Dado que eu estou na página de login
+    Quando eu preencho o campo 'nome de usuário' com "testuser"
+    E preencho o campo 'senha' com "password123"
+    E clico no botão "Entrar"
+    Então eu devo ser redirecionado para a página de painel principal

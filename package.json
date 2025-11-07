@@ -1,0 +1,26 @@
+{
+  "name": "live-bdd-e-testes-de-integracao",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "pretest": "rm -f db.sqlite && npm start & wait-on http://localhost:3000",
+    "test": "npx @cucumber/cucumber",
+    "posttest": "lsof -t -i:3000 | xargs kill",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@cucumber/cucumber": "^12.2.0",
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.2.0",
+    "chai": "^6.2.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "puppeteer": "^24.29.1",
+    "sqlite3": "^5.1.7",
+    "wait-on": "^9.0.1"
+  }
+}
